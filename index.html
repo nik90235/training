@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -19,16 +19,11 @@
               500: '#3b82f6',
               600: '#2563eb',
               700: '#1d4ed8',
-              900: '#1e3a8a',
             },
             accent: {
-              400: '#fb923c',
               500: '#f97316',
               600: '#ea580c',
-            },
-            darkbg: '#0f172a',
-            darkcard: '#1e293b',
-            darkborder: '#334155'
+            }
           }
         }
       }
@@ -37,17 +32,16 @@
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
   <!-- Chart.js for Analytics -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
-    /* Custom scrollbars and touch optimizations */
     body {
-      background-color: #0f172a;
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
     
     input[type="number"]::-webkit-inner-spin-button,
@@ -59,100 +53,96 @@
       -moz-appearance: textfield;
     }
 
-    .pulse-accent {
-      animation: pulse-border 2s infinite;
-    }
-
-    @keyframes pulse-border {
-      0%, 100% { border-color: rgba(249, 115, 22, 0.4); }
-      50% { border-color: rgba(249, 115, 22, 1); }
+    .swipe-card {
+      transition: transform 0.25s ease-out, opacity 0.25s ease-out;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 select-none">
+<body class="min-h-screen flex flex-col pb-20 select-none bg-slate-50">
 
   <!-- TOP HEADER -->
-  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 px-4 py-3 shadow-sm">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
       <!-- App Brand -->
       <div class="flex items-center gap-2">
-        <div class="bg-gradient-to-br from-brand-500 to-accent-500 p-2 rounded-xl text-white shadow-lg shadow-brand-500/20">
-          <i data-lucide="dumbbell" class="w-6 h-6"></i>
+        <div class="bg-gradient-to-br from-brand-600 to-accent-500 p-2 rounded-full text-white shadow-md shadow-brand-500/20">
+          <i data-lucide="dumbbell" class="w-5 h-5"></i>
         </div>
         <div>
-          <h1 class="font-bold text-lg leading-tight tracking-tight text-white">IronProgress</h1>
-          <p class="text-xs text-slate-400 font-medium">Дневник нагрузок</p>
+          <h1 class="font-bold text-base leading-tight text-slate-900">IronProgress</h1>
+          <p class="text-[11px] text-slate-500 font-medium">Прогрессия нагрузок</p>
         </div>
       </div>
 
-      <!-- Header Quick Actions -->
+      <!-- Quick Controls -->
       <div class="flex items-center gap-2">
         <!-- Floating Rest Timer Button Indicator -->
-        <button id="timerHeaderBtn" onclick="toggleTimerModal()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold text-accent-500 transition">
+        <button id="timerHeaderBtn" onclick="toggleTimerModal()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 px-3 py-1.5 rounded-full text-xs font-bold text-accent-500 transition">
           <i data-lucide="timer" class="w-4 h-4"></i>
-          <span id="timerHeaderDisplay">00:00</span>
+          <span id="timerHeaderDisplay">01:30</span>
         </button>
 
-        <button onclick="switchTab('analytics')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-slate-300 hover:text-white transition" title="Аналитика и Графики">
-          <i data-lucide="line-chart" class="w-5 h-5"></i>
+        <button onclick="switchTab('analytics')" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-600 transition" title="Аналитика">
+          <i data-lucide="line-chart" class="w-4 h-4"></i>
         </button>
         
-        <button onclick="switchTab('history')" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-slate-300 hover:text-white transition" title="История тренировок">
-          <i data-lucide="history" class="w-5 h-5"></i>
+        <button onclick="switchTab('history')" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-600 transition" title="История">
+          <i data-lucide="history" class="w-4 h-4"></i>
         </button>
 
-        <button onclick="toggleSettingsModal()" class="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-slate-300 hover:text-white transition" title="Настройки и Бэкап">
-          <i data-lucide="settings" class="w-5 h-5"></i>
+        <button onclick="toggleSettingsModal()" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-600 transition" title="Настройки">
+          <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="max-w-3xl mx-auto w-full px-4 pt-4 flex-1">
+  <main class="max-w-md mx-auto w-full px-4 pt-3 flex-1 flex flex-col">
     
-    <!-- TAB 1: WORKOUT LOG (DEFAULT) -->
-    <section id="tab-workout" class="space-y-4">
+    <!-- TAB 1: WORKOUT LOG (SWIPE / CAROUSEL VIEW) -->
+    <section id="tab-workout" class="flex-1 flex flex-col space-y-3">
       
-      <!-- SESSION CONTROLS CARD -->
-      <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 space-y-3 shadow-xl backdrop-blur">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          
-          <!-- Date Picker -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 mb-1">Дата тренировки</label>
-            <div class="relative">
-              <input type="date" id="workoutDate" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-500 font-medium" />
-            </div>
-          </div>
+      <!-- DATE & SESSION HEADER -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-1">
+          <i data-lucide="calendar" class="w-4 h-4 text-brand-600 shrink-0"></i>
+          <input type="date" id="workoutDate" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none" />
+        </div>
+        <button onclick="openAddExerciseModal()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-md shadow-brand-500/20 flex items-center gap-1 transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Упражнение</span>
+        </button>
+      </div>
 
-          <!-- Workout Template / Label -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 mb-1">Название / Сплит</label>
-            <select id="workoutLabel" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-500 font-medium">
-              <option value="Тренировка А (Грудь/Спина)">Тренировка А (Грудь / Спина)</option>
-              <option value="Тренировка Б (Ноги/Плечи)">Тренировка Б (Ноги / Плечи)</option>
-              <option value="День Рук / Пресс">День Рук / Пресс</option>
-              <option value="Верх тела">Верх тела (Upper Body)</option>
-              <option value="Низ тела">Низ тела (Lower Body)</option>
-              <option value="Произвольная тренировка" selected>Произвольная тренировка</option>
-            </select>
-          </div>
+      <!-- EXERCISE DROPDOWN & CAROUSEL NAVIGATION -->
+      <div id="navigationBar" class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm flex items-center justify-between gap-2">
+        <button onclick="prevExercise()" id="btnPrevEx" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 transition disabled:opacity-30">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
 
+        <!-- DROPDOWN LIST OF EXERCISES IN CURRENT WORKOUT -->
+        <div class="flex-1 text-center">
+          <select id="exerciseDropdown" onchange="jumpToExercise(this.value)" class="w-full bg-slate-50 border border-slate-200 text-slate-900 font-bold text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:border-brand-600 text-center truncate">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+
+        <button onclick="nextExercise()" id="btnNextEx" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 transition disabled:opacity-30">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- CAROUSEL EXERCISE CARD CONTAINER WITH SWIPE LISTENERS -->
+      <div id="swipeArea" class="flex-1 flex flex-col justify-start relative overflow-hidden">
+        <div id="singleExerciseCard" class="swipe-card w-full flex-1 flex flex-col">
+          <!-- Active Exercise Content Rendered Here -->
         </div>
       </div>
 
-      <!-- EXERCISES LIST CONTAINER -->
-      <div id="exercisesContainer" class="space-y-4">
-        <!-- Exercise Cards dynamically rendered here -->
-      </div>
-
-      <!-- ADD EXERCISE BUTTON -->
-      <div class="pt-2">
-        <button onclick="openAddExerciseModal()" class="w-full py-3.5 bg-slate-800/90 hover:bg-slate-700/90 border border-dashed border-slate-600 rounded-2xl font-bold text-sm text-brand-500 flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.99]">
-          <i data-lucide="plus-circle" class="w-5 h-5"></i>
-          <span>Добавить упражнение</span>
-        </button>
+      <!-- PAGINATION DOTS -->
+      <div id="dotsContainer" class="flex justify-center items-center gap-1.5 py-1">
+        <!-- Dots rendered dynamically -->
       </div>
 
     </section>
@@ -160,15 +150,15 @@
     <!-- TAB 2: HISTORY VIEW -->
     <section id="tab-history" class="space-y-4 hidden">
       <div class="flex items-center justify-between mb-2">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <i data-lucide="calendar" class="text-brand-500"></i> История тренировок
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="calendar" class="text-brand-600"></i> История тренировок
         </h2>
-        <button onclick="switchTab('workout')" class="text-xs text-brand-500 hover:underline font-semibold">
-          &larr; Назад к тренировке
+        <button onclick="switchTab('workout')" class="text-xs text-brand-600 hover:underline font-bold">
+          &larr; Назад
         </button>
       </div>
 
-      <div id="historyLogsContainer" class="space-y-4">
+      <div id="historyLogsContainer" class="space-y-3">
         <!-- Rendered History logs -->
       </div>
     </section>
@@ -176,34 +166,34 @@
     <!-- TAB 3: ANALYTICS & PROGRESS -->
     <section id="tab-analytics" class="space-y-4 hidden">
       <div class="flex items-center justify-between mb-2">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
           <i data-lucide="trending-up" class="text-accent-500"></i> Прогресс нагрузок
         </h2>
-        <button onclick="switchTab('workout')" class="text-xs text-brand-500 hover:underline font-semibold">
-          &larr; Назад к тренировке
+        <button onclick="switchTab('workout')" class="text-xs text-brand-600 hover:underline font-bold">
+          &larr; Назад
         </button>
       </div>
 
-      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-4 shadow-sm">
         <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Выберите упражнение для анализа</label>
-          <select id="analyticsExerciseSelect" onchange="renderAnalyticsChart()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-accent-500">
+          <label class="block text-xs font-bold text-slate-500 mb-1">Упражнение для анализа</label>
+          <select id="analyticsExerciseSelect" onchange="renderAnalyticsChart()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-accent-500">
             <!-- Dynamically populated -->
           </select>
         </div>
 
-        <div class="relative h-64 w-full bg-slate-900/50 p-2 rounded-xl border border-slate-800">
+        <div class="relative h-60 w-full bg-slate-50 p-2 rounded-xl border border-slate-200">
           <canvas id="progressChart"></canvas>
         </div>
         
         <div id="analyticsSummary" class="grid grid-cols-2 gap-3 text-center">
-          <div class="bg-slate-900/70 border border-slate-800 p-3 rounded-xl">
-            <div class="text-xs text-slate-400">Макс. Вес</div>
-            <div id="statMaxWeight" class="text-lg font-bold text-accent-500">0 кг</div>
+          <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl">
+            <div class="text-[11px] font-semibold text-slate-500">Рекордный Вес</div>
+            <div id="statMaxWeight" class="text-lg font-extrabold text-accent-500">0 кг</div>
           </div>
-          <div class="bg-slate-900/70 border border-slate-800 p-3 rounded-xl">
-            <div class="text-xs text-slate-400">Макс. Объём (Сессия)</div>
-            <div id="statMaxVolume" class="text-lg font-bold text-brand-500">0 кг</div>
+          <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl">
+            <div class="text-[11px] font-semibold text-slate-500">Макс. Объём за сессию</div>
+            <div id="statMaxVolume" class="text-lg font-extrabold text-brand-600">0 кг</div>
           </div>
         </div>
       </div>
@@ -211,191 +201,192 @@
 
   </main>
 
-  <!-- MODAL 1: ADD EXERCISE -->
-  <div id="addExerciseModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+  <!-- MODAL 1: QUICK ADD EXERCISE (18 PRESETS) -->
+  <div id="addExerciseModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
       <div class="flex justify-between items-center">
-        <h3 class="text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="dumbbell" class="w-5 h-5 text-brand-500"></i> Выбор упражнения
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="dumbbell" class="w-5 h-5 text-brand-600"></i> Выбор упражнения
         </h3>
-        <button onclick="closeAddExerciseModal()" class="text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="closeAddExerciseModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div>
-        <label class="block text-xs text-slate-400 mb-1">Быстрый поиск / Свой вариант</label>
-        <input type="text" id="exerciseSearchInput" placeholder="Например: Жим лежа..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-500 mb-3" />
+        <input type="text" id="exerciseSearchInput" placeholder="Поиск или своё название..." class="w-full bg-slate-50 border border-slate-200 rounded-full px-4 py-2 text-xs font-semibold text-slate-900 focus:outline-none focus:border-brand-600 mb-3" />
 
-        <div class="max-h-48 overflow-y-auto space-y-1.5 pr-1" id="presetExercisesList">
-          <!-- Preset exercise buttons -->
+        <div class="max-h-60 overflow-y-auto space-y-1.5 pr-1" id="presetExercisesList">
+          <!-- 18 Preset exercise buttons rendered here -->
         </div>
       </div>
 
-      <div class="pt-2 flex gap-2">
-        <button onclick="confirmAddExercise()" class="w-full py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl text-sm transition">
-          Добавить в тренировку
+      <div class="pt-1 flex gap-2">
+        <button onclick="confirmCustomExercise()" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-full text-xs shadow-md transition">
+          Добавить выбранное / своё
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: TIMER SETTINGS & MODAL -->
-  <div id="timerModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-sm p-6 space-y-5 text-center shadow-2xl">
+  <!-- MODAL 2: TIMER MODAL -->
+  <div id="timerModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-xs p-5 space-y-4 text-center shadow-2xl">
       <div class="flex justify-between items-center">
-        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
           <i data-lucide="timer" class="text-accent-500"></i> Таймер Отдыха
         </h3>
-        <button onclick="toggleTimerModal()" class="text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="toggleTimerModal()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="text-5xl font-extrabold tracking-wider font-mono text-white py-2" id="modalTimerDisplay">
+      <div class="text-4xl font-extrabold tracking-wider font-mono text-slate-900 py-1" id="modalTimerDisplay">
         01:30
       </div>
 
-      <div class="flex justify-center gap-2">
-        <button onclick="setTimerSeconds(60)" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-semibold">60 сек</button>
-        <button onclick="setTimerSeconds(90)" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-semibold">90 сек</button>
-        <button onclick="setTimerSeconds(120)" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-semibold">120 сек</button>
-        <button onclick="setTimerSeconds(180)" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 rounded-lg text-xs font-semibold">3 мин</button>
+      <div class="flex justify-center gap-1.5">
+        <button onclick="setTimerSeconds(60)" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-full text-[11px] font-bold text-slate-700">60 с</button>
+        <button onclick="setTimerSeconds(90)" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-full text-[11px] font-bold text-slate-700">90 с</button>
+        <button onclick="setTimerSeconds(120)" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-full text-[11px] font-bold text-slate-700">120 с</button>
+        <button onclick="setTimerSeconds(180)" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-full text-[11px] font-bold text-slate-700">3 мин</button>
       </div>
 
-      <div class="flex items-center justify-center gap-3 pt-2">
-        <button id="startTimerBtn" onclick="toggleTimerRun()" class="px-6 py-2.5 bg-accent-500 hover:bg-accent-600 text-white font-bold rounded-xl text-sm transition flex-1">
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button id="startTimerBtn" onclick="toggleTimerRun()" class="px-5 py-2.5 bg-accent-500 hover:bg-accent-600 text-white font-bold rounded-full text-xs shadow-md transition flex-1">
           Старт
         </button>
-        <button onclick="resetTimer()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-xl text-sm transition">
+        <button onclick="resetTimer()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-full text-xs transition">
           Сброс
         </button>
       </div>
 
-      <div class="pt-2 border-t border-slate-700 flex items-center justify-between text-xs text-slate-400">
-        <span>Автозапуск при выполнении подхода</span>
-        <input type="checkbox" id="autoTimerToggle" checked class="w-4 h-4 accent-accent-500 rounded cursor-pointer">
+      <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+        <span>Автостарт при выполнении</span>
+        <input type="checkbox" id="autoTimerToggle" checked class="w-4 h-4 accent-accent-500 rounded-full cursor-pointer">
       </div>
     </div>
   </div>
 
   <!-- MODAL 3: SETTINGS & BACKUP -->
-  <div id="settingsModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+  <div id="settingsModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
       <div class="flex justify-between items-center">
-        <h3 class="text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="settings" class="text-brand-500"></i> Настройки и Данные
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="settings" class="text-brand-600"></i> Настройки
         </h3>
-        <button onclick="toggleSettingsModal()" class="text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="toggleSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="space-y-3 pt-2">
-        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-700/60 space-y-2">
-          <h4 class="text-sm font-semibold text-slate-200">Резервное копирование</h4>
-          <p class="text-xs text-slate-400">Экспортируйте ваши тренировки в JSON-файл для переноса на другое устройство.</p>
+      <div class="space-y-3">
+        <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h4 class="text-xs font-bold text-slate-800">Резервная копия (JSON)</h4>
           <div class="flex gap-2">
-            <button onclick="exportData()" class="flex-1 py-2 bg-slate-700 hover:bg-slate-600 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5">
-              <i data-lucide="download" class="w-4 h-4"></i> Скачать Бэкап
+            <button onclick="exportData()" class="flex-1 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold rounded-full transition flex items-center justify-center gap-1">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Экспорт
             </button>
-            <label class="flex-1 py-2 bg-slate-700 hover:bg-slate-600 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
-              <i data-lucide="upload" class="w-4 h-4"></i> Загрузить JSON
+            <label class="flex-1 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold rounded-full transition flex items-center justify-center gap-1 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Импорт
               <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)" />
             </label>
           </div>
         </div>
 
-        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-700/60 space-y-2">
-          <h4 class="text-sm font-semibold text-rose-400">Опасная зона</h4>
-          <button onclick="clearAllData()" class="w-full py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold rounded-lg transition">
-            Удалить всю историю тренировок
+        <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h4 class="text-xs font-bold text-rose-600">Опасное действие</h4>
+          <button onclick="clearAllData()" class="w-full py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold rounded-full transition">
+            Удалить всю историю
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- UI TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold hidden z-50 flex items-center gap-2">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-500"></i>
-    <span id="toastMessage">Уведомление</span>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-bold hidden z-50 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-accent-500"></i>
+    <span id="toastMessage">Сохранено</span>
   </div>
 
-  <!-- APPLICATION LOGIC -->
   <script>
-    // PRESET EXERCISES LIBRARY
+    // PRESET EXERCISES LIBRARY (18 EXERCISES AS REQUESTED)
     const PRESET_EXERCISES = [
-      "Жим штанги лежа",
-      "Жим гантелей на наклоне",
-      "Приседания со штангой",
-      "Румынская тяга",
-      "Подтягивания",
+      "Упражнение",
+      "Бабочка",
+      "Жим гантелей в наклоне",
       "Тяга верхнего блока",
-      "Тяга штанги в наклоне",
-      "Жим гантелей сидя (плечи)",
-      "Махи гантелями в стороны",
-      "Сгибание рук на бицепс",
-      "Отжимания на брусьях",
-      "Разгибание на трицепс в блоке",
-      "Гиперэкстензия",
-      "Пресс (скручивания)"
+      "Тяга горизонтального блока",
+      "Трицепс-машина",
+      "Бицепс штанга",
+      "Трицепс в кроссовере",
+      "Бицепс в кроссовере",
+      "Махи с гантелями на среднюю дельту",
+      "Протяжка в смите",
+      "Средняя дельта в кроссовере",
+      "Бицепс в кроссовере по одной руке",
+      "Задняя дельта бэк-пэк",
+      "Жим ногами",
+      "Сгибание ног",
+      "Разгибание ног",
+      "Болгарские приседы",
+      "Икры"
     ];
 
-    // INITIAL APP STATE
+    // APPLICATION STATE
     let currentWorkout = {
       date: new Date().toISOString().split('T')[0],
-      label: "Произвольная тренировка",
       exercises: []
     };
 
-    let workoutHistory = []; // Saved history items
-    let timerState = {
-      secondsLeft: 90,
-      totalSeconds: 90,
-      isRunning: false,
-      intervalId: null
-    };
-
+    let activeExerciseIndex = 0;
+    let workoutHistory = [];
+    let timerState = { secondsLeft: 90, totalSeconds: 90, isRunning: false, intervalId: null };
     let progressChartInstance = null;
 
-    // INITIALIZATION ON LOAD
+    // TOUCH / SWIPE TRACKING
+    let touchStartX = 0;
+    let touchEndX = 0;
+
     window.onload = function() {
       lucide.createIcons();
       loadHistoryFromStorage();
       initDates();
       renderPresetExercises();
-      renderCurrentWorkout();
+      initSwipeListeners();
+
+      // Default initial exercises if session is empty
+      if (currentWorkout.exercises.length === 0) {
+        addExerciseToCurrent("Жим гантелей в наклоне", false);
+        addExerciseToCurrent("Тяга верхнего блока", false);
+      }
+      
+      renderCarousel();
       updateTimerDisplay();
     };
 
-    // LOCAL STORAGE MANAGEMENT
     function loadHistoryFromStorage() {
-      const stored = localStorage.getItem('iron_progress_history');
+      const stored = localStorage.getItem('iron_progress_light_history');
       if (stored) {
-        try {
-          workoutHistory = JSON.parse(stored);
-        } catch (e) {
-          workoutHistory = [];
-        }
+        try { workoutHistory = JSON.parse(stored); } catch (e) { workoutHistory = []; }
       }
     }
 
     function saveHistoryToStorage() {
-      localStorage.setItem('iron_progress_history', JSON.stringify(workoutHistory));
+      localStorage.setItem('iron_progress_light_history', JSON.stringify(workoutHistory));
       autoSaveCurrentSession();
     }
 
     function autoSaveCurrentSession() {
       if (currentWorkout.exercises.length === 0) return;
-      
       const existingIdx = workoutHistory.findIndex(h => h.date === currentWorkout.date);
       if (existingIdx >= 0) {
         workoutHistory[existingIdx] = JSON.parse(JSON.stringify(currentWorkout));
       } else {
         workoutHistory.push(JSON.parse(JSON.stringify(currentWorkout)));
       }
-      localStorage.setItem('iron_progress_history', JSON.stringify(workoutHistory));
+      localStorage.setItem('iron_progress_light_history', JSON.stringify(workoutHistory));
     }
 
     function initDates() {
@@ -403,42 +394,31 @@
       dateInput.value = currentWorkout.date;
       dateInput.addEventListener('change', (e) => {
         currentWorkout.date = e.target.value;
-        // Load existing session for selected date if exists
         const existing = workoutHistory.find(h => h.date === currentWorkout.date);
         if (existing) {
           currentWorkout = JSON.parse(JSON.stringify(existing));
-          document.getElementById('workoutLabel').value = currentWorkout.label || "Произвольная тренировка";
         } else {
           currentWorkout.exercises = [];
         }
-        renderCurrentWorkout();
-      });
-
-      document.getElementById('workoutLabel').addEventListener('change', (e) => {
-        currentWorkout.label = e.target.value;
-        autoSaveCurrentSession();
+        activeExerciseIndex = 0;
+        renderCarousel();
       });
     }
 
-    // LOOKUP LAST EXERCISE RECORD FOR "PROGRESSION GLANCE"
-    function getLastPerformance(exerciseName) {
-      // Look back through history sorted by date descending
-      const sorted = [...workoutHistory].sort((a,b) => new Date(b.date) - new Date(a.date));
-      for (let session of sorted) {
-        // Skip current session being edited
-        if (session.date === currentWorkout.date && session.exercises === currentWorkout.exercises) continue;
+    // FIND PREVIOUS PERFORMANCE DATA FOR THE ACTIVE EXERCISE
+    function getPreviousPerformance(exerciseName) {
+      const sorted = [...workoutHistory]
+        .filter(h => h.date < currentWorkout.date)
+        .sort((a,b) => new Date(b.date) - new Date(a.date));
 
+      for (let session of sorted) {
         const ex = session.exercises.find(e => e.name.toLowerCase() === exerciseName.toLowerCase());
         if (ex && ex.sets && ex.sets.length > 0) {
-          const completedSets = ex.sets.filter(s => s.completed || s.weight > 0);
-          if (completedSets.length > 0) {
-            const maxWeight = Math.max(...completedSets.map(s => Number(s.weight) || 0));
-            const repsList = completedSets.map(s => s.reps).join(', ');
+          const validSets = ex.sets.filter(s => Number(s.weight) > 0 || Number(s.reps) > 0);
+          if (validSets.length > 0) {
             return {
               date: session.date,
-              maxWeight: maxWeight,
-              setsCount: completedSets.length,
-              repsSummary: repsList
+              sets: validSets
             };
           }
         }
@@ -446,155 +426,256 @@
       return null;
     }
 
-    // RENDER WORKOUT INTERFACE
-    function renderCurrentWorkout() {
-      const container = document.getElementById('exercisesContainer');
-      container.innerHTML = '';
+    // RENDER SINGLE EXERCISE CAROUSEL VIEW
+    function renderCarousel() {
+      const dropdown = document.getElementById('exerciseDropdown');
+      const container = document.getElementById('singleExerciseCard');
+      const dotsContainer = document.getElementById('dotsContainer');
 
+      // Populate Dropdown
+      dropdown.innerHTML = '';
       if (currentWorkout.exercises.length === 0) {
+        dropdown.innerHTML = `<option>Нет упражнений</option>`;
         container.innerHTML = `
-          <div class="text-center py-12 px-4 bg-slate-800/40 border border-dashed border-slate-700/60 rounded-2xl space-y-3">
-            <div class="inline-flex p-3 bg-slate-800 rounded-full text-slate-400">
-              <i data-lucide="dumbbell" class="w-8 h-8 text-brand-500"></i>
+          <div class="bg-white border border-slate-200 rounded-3xl p-8 text-center my-auto space-y-3 shadow-sm">
+            <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-brand-600">
+              <i data-lucide="dumbbell" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-base font-bold text-white">Тренировка пока пуста</h3>
-            <p class="text-xs text-slate-400 max-w-xs mx-auto">Нажмите кнопку ниже, чтобы выбрать или вписать первое упражнение на сегодня.</p>
+            <h3 class="text-sm font-bold text-slate-800">Список упражнений пуст</h3>
+            <p class="text-xs text-slate-500">Нажмите «+ Упражнение» сверху, чтобы добавить новые из списка 18 предзагруженных.</p>
           </div>
         `;
+        dotsContainer.innerHTML = '';
+        updateNavButtons();
         lucide.createIcons();
         return;
       }
 
-      currentWorkout.exercises.forEach((ex, exIndex) => {
-        const lastPerf = getLastPerformance(ex.name);
+      // Bound index
+      if (activeExerciseIndex >= currentWorkout.exercises.length) {
+        activeExerciseIndex = currentWorkout.exercises.length - 1;
+      }
+      if (activeExerciseIndex < 0) activeExerciseIndex = 0;
 
-        const card = document.createElement('div');
-        card.className = "bg-slate-800/90 border border-slate-700 rounded-2xl p-4 space-y-3 shadow-lg relative";
+      currentWorkout.exercises.forEach((ex, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.innerText = `${idx + 1}. ${ex.name}`;
+        if (idx === activeExerciseIndex) opt.selected = true;
+        dropdown.appendChild(opt);
+      });
 
-        let lastPerfHtml = '';
-        if (lastPerf) {
-          lastPerfHtml = `
-            <div class="bg-slate-900/80 border border-slate-700/50 rounded-xl px-3 py-1.5 text-xs text-slate-300 flex items-center justify-between">
-              <span class="text-slate-400 flex items-center gap-1">
-                <i data-lucide="history" class="w-3.5 h-3.5 text-accent-500"></i> Прошлый раз:
-              </span>
-              <span class="font-semibold text-accent-400">
-                ${lastPerf.maxWeight} кг × ${lastPerf.setsCount} подх. [${lastPerf.repsSummary}]
-              </span>
-            </div>
-          `;
+      const ex = currentWorkout.exercises[activeExerciseIndex];
+      const prevPerf = getPreviousPerformance(ex.name);
+
+      // Construct Sets Rows comparing with Prev Session
+      let setsRowsHtml = '';
+      let currentTotalVolume = 0;
+      let prevTotalVolume = 0;
+
+      ex.sets.forEach((set, sIdx) => {
+        const prevSet = (prevPerf && prevPerf.sets[sIdx]) ? prevPerf.sets[sIdx] : null;
+        const prevDisplay = prevSet ? `${prevSet.weight}кг × ${prevSet.reps}` : '—';
+
+        const currW = Number(set.weight) || 0;
+        const currR = Number(set.reps) || 0;
+        currentTotalVolume += (currW * currR);
+
+        if (prevSet) {
+          prevTotalVolume += (Number(prevSet.weight) * Number(prevSet.reps));
         }
 
-        let setsRowsHtml = ex.sets.map((set, setIndex) => `
-          <tr class="border-b border-slate-700/50 last:border-none">
-            <td class="py-2.5 px-1 text-center font-bold text-xs text-slate-400">
-              #${setIndex + 1}
-            </td>
-            <td class="py-2.5 px-1">
-              <div class="relative">
-                <input type="number" step="0.5" value="${set.weight !== '' ? set.weight : ''}" placeholder="0" 
-                  onchange="updateSet(${exIndex}, ${setIndex}, 'weight', this.value)"
-                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-center text-sm font-bold text-white focus:outline-none focus:border-brand-500" />
-              </div>
-            </td>
-            <td class="py-2.5 px-1">
-              <input type="number" value="${set.reps !== '' ? set.reps : ''}" placeholder="0"
-                onchange="updateSet(${exIndex}, ${setIndex}, 'reps', this.value)"
-                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-center text-sm font-bold text-white focus:outline-none focus:border-brand-500" />
-            </td>
-            <td class="py-2.5 px-1 text-center">
-              <button onclick="toggleSetComplete(${exIndex}, ${setIndex})" 
-                class="w-9 h-9 rounded-xl inline-flex items-center justify-center transition ${set.completed ? 'bg-emerald-500 text-slate-950 font-bold shadow-lg shadow-emerald-500/20' : 'bg-slate-700 hover:bg-slate-600 text-slate-300'}">
-                <i data-lucide="${set.completed ? 'check' : 'check'}" class="w-5 h-5 ${set.completed ? 'stroke-[3]' : 'opacity-40'}"></i>
-              </button>
-            </td>
-            <td class="py-2.5 px-1 text-center">
-              <button onclick="removeSet(${exIndex}, ${setIndex})" class="text-slate-500 hover:text-rose-400 p-1">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </td>
-          </tr>
-        `).join('');
-
-        card.innerHTML = `
-          <!-- EXERCISE HEADER -->
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h3 class="font-bold text-base text-white flex items-center gap-2">
-                ${ex.name}
-              </h3>
+        setsRowsHtml += `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-xs">
+            <!-- SET NUMBER -->
+            <div class="w-7 text-center font-extrabold text-xs text-slate-400">
+              #${sIdx + 1}
             </div>
-            <button onclick="removeExercise(${exIndex})" class="text-slate-400 hover:text-rose-400 p-1" title="Удалить упражнение">
-              <i data-lucide="x" class="w-5 h-5"></i>
+
+            <!-- PREVIOUS WORKOUT ORIENTATION -->
+            <div class="w-24 bg-white border border-slate-200 rounded-xl px-2 py-1 text-center">
+              <div class="text-[9px] font-bold text-slate-400 uppercase tracking-tight">Прошлый раз</div>
+              <div class="text-xs font-extrabold text-slate-600 truncate">${prevDisplay}</div>
+            </div>
+
+            <!-- TODAY INPUTS -->
+            <div class="flex items-center gap-1.5 flex-1">
+              <div class="flex-1">
+                <input type="number" step="0.5" value="${set.weight !== '' ? set.weight : ''}" placeholder="кг"
+                  onchange="updateSet(${activeExerciseIndex}, ${sIdx}, 'weight', this.value)"
+                  class="w-full bg-white border border-slate-200 rounded-xl px-2 py-1.5 text-center text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-600" />
+              </div>
+              <span class="text-xs font-bold text-slate-300">×</span>
+              <div class="flex-1">
+                <input type="number" value="${set.reps !== '' ? set.reps : ''}" placeholder="повт"
+                  onchange="updateSet(${activeExerciseIndex}, ${sIdx}, 'reps', this.value)"
+                  class="w-full bg-white border border-slate-200 rounded-xl px-2 py-1.5 text-center text-xs font-bold text-slate-900 focus:outline-none focus:border-brand-600" />
+              </div>
+            </div>
+
+            <!-- COMPLETE CHECKBOX -->
+            <button onclick="toggleSetComplete(${activeExerciseIndex}, ${sIdx})"
+              class="w-8 h-8 rounded-full flex items-center justify-center transition shrink-0 ${set.completed ? 'bg-brand-600 text-white shadow-md shadow-brand-500/30' : 'bg-white border border-slate-200 text-slate-300 hover:text-slate-400'}">
+              <i data-lucide="check" class="w-4 h-4 ${set.completed ? 'stroke-[3]' : ''}"></i>
+            </button>
+
+            <!-- REMOVE SET -->
+            <button onclick="removeSet(${activeExerciseIndex}, ${sIdx})" class="text-slate-300 hover:text-rose-500 p-0.5">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
           </div>
+        `;
+      });
 
-          ${lastPerfHtml}
+      // Calculate Volume Delta Indicator
+      let deltaBadge = '';
+      if (prevPerf && currentTotalVolume > 0) {
+        const diff = currentTotalVolume - prevTotalVolume;
+        if (diff > 0) {
+          deltaBadge = `<span class="bg-emerald-50 text-emerald-600 border border-emerald-200 px-2.5 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i> +${diff} кг объема</span>`;
+        } else if (diff < 0) {
+          deltaBadge = `<span class="bg-slate-100 text-slate-600 border border-slate-200 px-2.5 py-1 rounded-full text-[11px] font-extrabold">${diff} кг объема</span>`;
+        } else {
+          deltaBadge = `<span class="bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full text-[11px] font-bold">Равно прошлой</span>`;
+        }
+      }
 
-          <!-- NOTES FIELD -->
+      container.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-3xl p-4 flex-1 flex flex-col justify-between shadow-sm space-y-3">
+          
+          <!-- CARD HEADER -->
           <div>
-            <input type="text" value="${ex.notes || ''}" placeholder="Заметка к упражнению (напр: +2.5кг в сл. раз)..."
-              onchange="updateExerciseNotes(${exIndex}, this.value)"
-              class="w-full bg-slate-900/60 border border-slate-700/60 rounded-xl px-3 py-1.5 text-xs text-slate-300 placeholder-slate-500 focus:outline-none focus:border-brand-500" />
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">Упражнение ${activeExerciseIndex + 1} из ${currentWorkout.exercises.length}</span>
+                <h2 class="text-base font-extrabold text-slate-900 leading-tight">${ex.name}</h2>
+              </div>
+              <button onclick="removeExercise(${activeExerciseIndex})" class="w-7 h-7 rounded-full bg-slate-100 text-slate-400 hover:text-rose-500 flex items-center justify-center">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            ${prevPerf ? `
+              <div class="mt-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 flex items-center justify-between">
+                <span class="text-[11px] text-slate-500 font-medium">Прошлая дата: <b>${prevPerf.date}</b></span>
+                ${deltaBadge}
+              </div>
+            ` : `
+              <div class="mt-2 text-[11px] text-slate-400 italic">Первая тренировка этого упражнения</div>
+            `}
           </div>
 
-          <!-- SETS TABLE -->
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-700">
-                  <th class="py-1 px-1 text-center w-10">Сет</th>
-                  <th class="py-1 px-1 text-center">Кг</th>
-                  <th class="py-1 px-1 text-center">Повторы</th>
-                  <th class="py-1 px-1 text-center w-12">Готово</th>
-                  <th class="py-1 px-1 text-center w-8"></th>
-                </tr>
-              </thead>
-              <tbody>
-                ${setsRowsHtml}
-              </tbody>
-            </table>
+          <!-- SETS LIST -->
+          <div class="space-y-2 my-auto overflow-y-auto max-h-[50vh] pr-0.5">
+            ${setsRowsHtml}
           </div>
 
           <!-- ADD SET BUTTON -->
-          <button onclick="addSetToExercise(${exIndex})" class="w-full py-2 bg-slate-900/80 hover:bg-slate-700/60 border border-slate-700 rounded-xl text-xs font-bold text-brand-500 flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="plus" class="w-4 h-4"></i> Добавить подход
-          </button>
-        `;
+          <div class="pt-1">
+            <button onclick="addSetToExercise(${activeExerciseIndex})" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-brand-600 font-extrabold text-xs rounded-full border border-slate-200 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Добавить подход
+            </button>
+          </div>
 
-        container.appendChild(card);
-      });
+        </div>
+      `;
 
+      // Render Dots Pagination
+      dotsContainer.innerHTML = currentWorkout.exercises.map((_, i) => `
+        <button onclick="jumpToExercise(${i})" class="w-2 h-2 rounded-full transition-all ${i === activeExerciseIndex ? 'w-5 bg-brand-600' : 'bg-slate-300 hover:bg-slate-400'}"></button>
+      `).join('');
+
+      updateNavButtons();
       lucide.createIcons();
     }
 
-    // EXERCISE & SET LOGIC MODIFIERS
-    function addExerciseToCurrent(name) {
+    function updateNavButtons() {
+      document.getElementById('btnPrevEx').disabled = activeExerciseIndex <= 0;
+      document.getElementById('btnNextEx').disabled = activeExerciseIndex >= currentWorkout.exercises.length - 1;
+    }
+
+    function prevExercise() {
+      if (activeExerciseIndex > 0) {
+        activeExerciseIndex--;
+        animateCard('right');
+      }
+    }
+
+    function nextExercise() {
+      if (activeExerciseIndex < currentWorkout.exercises.length - 1) {
+        activeExerciseIndex++;
+        animateCard('left');
+      }
+    }
+
+    function jumpToExercise(idx) {
+      activeExerciseIndex = Number(idx);
+      renderCarousel();
+    }
+
+    function animateCard(dir) {
+      const card = document.getElementById('singleExerciseCard');
+      card.style.transform = dir === 'left' ? 'translateX(-30px)' : 'translateX(30px)';
+      card.style.opacity = '0.4';
+      setTimeout(() => {
+        renderCarousel();
+        card.style.transform = 'translateX(0)';
+        card.style.opacity = '1';
+      }, 120);
+    }
+
+    // TOUCH SWIPE GESTURES
+    function initSwipeListeners() {
+      const area = document.getElementById('swipeArea');
+      area.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      area.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, { passive: true });
+    }
+
+    function handleSwipe() {
+      const threshold = 50;
+      if (touchEndX < touchStartX - threshold) {
+        nextExercise(); // Swipe left -> Next
+      }
+      if (touchEndX > touchStartX + threshold) {
+        prevExercise(); // Swipe right -> Prev
+      }
+    }
+
+    // EXERCISE & SET MODIFIERS
+    function addExerciseToCurrent(name, renderNow = true) {
       currentWorkout.exercises.push({
         name: name,
-        notes: "",
         sets: [
+          { weight: "", reps: "", completed: false },
+          { weight: "", reps: "", completed: false },
           { weight: "", reps: "", completed: false }
         ]
       });
       autoSaveCurrentSession();
-      renderCurrentWorkout();
-      showToast(`Добавлено: ${name}`);
+      if (renderNow) {
+        activeExerciseIndex = currentWorkout.exercises.length - 1;
+        renderCarousel();
+        showToast(`Добавлено: ${name}`);
+      }
     }
 
-    function removeExercise(exIndex) {
-      currentWorkout.exercises.splice(exIndex, 1);
+    function removeExercise(index) {
+      currentWorkout.exercises.splice(index, 1);
+      if (activeExerciseIndex >= currentWorkout.exercises.length) {
+        activeExerciseIndex = Math.max(0, currentWorkout.exercises.length - 1);
+      }
       autoSaveCurrentSession();
-      renderCurrentWorkout();
+      renderCarousel();
     }
 
-    function updateExerciseNotes(exIndex, value) {
-      currentWorkout.exercises[exIndex].notes = value;
-      autoSaveCurrentSession();
-    }
-
-    function addSetToExercise(exIndex) {
-      const sets = currentWorkout.exercises[exIndex].sets;
+    function addSetToExercise(exIdx) {
+      const sets = currentWorkout.exercises[exIdx].sets;
       let lastWeight = "";
       let lastReps = "";
 
@@ -603,46 +684,38 @@
         lastReps = sets[sets.length - 1].reps;
       }
 
-      sets.push({
-        weight: lastWeight,
-        reps: lastReps,
-        completed: false
-      });
-
+      sets.push({ weight: lastWeight, reps: lastReps, completed: false });
       autoSaveCurrentSession();
-      renderCurrentWorkout();
+      renderCarousel();
     }
 
-    function removeSet(exIndex, setIndex) {
-      currentWorkout.exercises[exIndex].sets.splice(setIndex, 1);
+    function removeSet(exIdx, setIdx) {
+      currentWorkout.exercises[exIdx].sets.splice(setIdx, 1);
       autoSaveCurrentSession();
-      renderCurrentWorkout();
+      renderCarousel();
     }
 
-    function updateSet(exIndex, setIndex, field, value) {
-      currentWorkout.exercises[exIndex].sets[setIndex][field] = value;
+    function updateSet(exIdx, setIdx, field, val) {
+      currentWorkout.exercises[exIdx].sets[setIdx][field] = val;
       autoSaveCurrentSession();
     }
 
-    function toggleSetComplete(exIndex, setIndex) {
-      const set = currentWorkout.exercises[exIndex].sets[setIndex];
+    function toggleSetComplete(exIdx, setIdx) {
+      const set = currentWorkout.exercises[exIdx].sets[setIdx];
       set.completed = !set.completed;
-      
       autoSaveCurrentSession();
-      renderCurrentWorkout();
+      renderCarousel();
 
-      // Trigger rest timer if auto-timer is enabled and set marked completed
       if (set.completed && document.getElementById('autoTimerToggle').checked) {
         startTimer();
-        showToast("Таймер отдыха запущен!");
       }
     }
 
-    // MODAL HANDLERS
+    // MODAL HANDLERS & PRESET LIST
     function renderPresetExercises() {
       const list = document.getElementById('presetExercisesList');
       list.innerHTML = PRESET_EXERCISES.map(ex => `
-        <button onclick="selectPresetExercise('${ex}')" class="w-full text-left px-3 py-2 bg-slate-900/60 hover:bg-brand-600/20 hover:border-brand-500 border border-slate-700/60 rounded-xl text-xs font-semibold text-slate-200 transition">
+        <button onclick="selectPresetExercise('${ex}')" class="w-full text-left px-3.5 py-2.5 bg-slate-50 hover:bg-brand-50 hover:border-brand-500 border border-slate-200 rounded-full text-xs font-bold text-slate-800 transition truncate">
           ${ex}
         </button>
       `).join('');
@@ -662,10 +735,10 @@
       closeAddExerciseModal();
     }
 
-    function confirmAddExercise() {
-      const val = document.getElementById('exerciseSearchInput').value.trim();
-      if (val) {
-        addExerciseToCurrent(val);
+    function confirmCustomExercise() {
+      const inputVal = document.getElementById('exerciseSearchInput').value.trim();
+      if (inputVal) {
+        addExerciseToCurrent(inputVal);
         document.getElementById('exerciseSearchInput').value = '';
         closeAddExerciseModal();
       }
@@ -673,8 +746,7 @@
 
     // REST TIMER LOGIC
     function toggleTimerModal() {
-      const modal = document.getElementById('timerModal');
-      modal.classList.toggle('hidden');
+      document.getElementById('timerModal').classList.toggle('hidden');
     }
 
     function setTimerSeconds(sec) {
@@ -684,29 +756,24 @@
     }
 
     function toggleTimerRun() {
-      if (timerState.isRunning) {
-        pauseTimer();
-      } else {
-        startTimer();
-      }
+      if (timerState.isRunning) pauseTimer(); else startTimer();
     }
 
     function startTimer() {
       if (timerState.isRunning) clearInterval(timerState.intervalId);
-      
       if (timerState.secondsLeft <= 0) timerState.secondsLeft = timerState.totalSeconds;
       
       timerState.isRunning = true;
       document.getElementById('startTimerBtn').innerText = 'Пауза';
-      document.getElementById('startTimerBtn').classList.replace('bg-accent-500', 'bg-amber-600');
+      document.getElementById('startTimerBtn').classList.replace('bg-accent-500', 'bg-slate-700');
 
       timerState.intervalId = setInterval(() => {
         timerState.secondsLeft--;
         updateTimerDisplay();
-
         if (timerState.secondsLeft <= 0) {
           pauseTimer();
-          playTimerFinishNotification();
+          showToast("Время отдыха истекло!");
+          if ("vibrate" in navigator) navigator.vibrate([200, 100, 200]);
         }
       }, 1000);
     }
@@ -715,7 +782,7 @@
       timerState.isRunning = false;
       clearInterval(timerState.intervalId);
       document.getElementById('startTimerBtn').innerText = 'Старт';
-      document.getElementById('startTimerBtn').classList.replace('bg-amber-600', 'bg-accent-500');
+      document.getElementById('startTimerBtn').classList.replace('bg-slate-700', 'bg-accent-500');
     }
 
     function resetTimer() {
@@ -728,17 +795,8 @@
       const mins = Math.floor(timerState.secondsLeft / 60);
       const secs = timerState.secondsLeft % 60;
       const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-      
       document.getElementById('timerHeaderDisplay').innerText = formatted;
       document.getElementById('modalTimerDisplay').innerText = formatted;
-    }
-
-    function playTimerFinishNotification() {
-      showToast("Время отдыха истекло! Пора делать подход 💪");
-      // Vibration if supported
-      if ("vibrate" in navigator) {
-        navigator.vibrate([200, 100, 200]);
-      }
     }
 
     // TABS SWITCHING
@@ -749,6 +807,7 @@
 
       if (tabName === 'workout') {
         document.getElementById('tab-workout').classList.remove('hidden');
+        renderCarousel();
       } else if (tabName === 'history') {
         renderHistoryTab();
         document.getElementById('tab-history').classList.remove('hidden');
@@ -758,44 +817,39 @@
       }
     }
 
-    // RENDER HISTORY TAB
+    // HISTORY TAB
     function renderHistoryTab() {
       const container = document.getElementById('historyLogsContainer');
       container.innerHTML = '';
-
       const sorted = [...workoutHistory].sort((a, b) => new Date(b.date) - new Date(a.date));
 
       if (sorted.length === 0) {
-        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">История пока пуста.</div>`;
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs font-semibold">История пуста</div>`;
         return;
       }
 
       sorted.forEach(session => {
         const item = document.createElement('div');
-        item.className = "bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-3";
+        item.className = "bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 shadow-xs";
 
         let exListHtml = session.exercises.map(ex => {
           const setsSummary = ex.sets.map(s => `${s.weight || 0}кг×${s.reps || 0}`).join(', ');
           return `
-            <div class="text-xs space-y-0.5 border-b border-slate-700/50 pb-2 last:border-none last:pb-0">
-              <div class="font-bold text-white">${ex.name}</div>
-              <div class="text-slate-400">${setsSummary}</div>
-              ${ex.notes ? `<div class="text-[11px] text-accent-400 italic">Заметка: ${ex.notes}</div>` : ''}
+            <div class="text-xs space-y-0.5 border-b border-slate-100 pb-1.5 last:border-none last:pb-0">
+              <div class="font-extrabold text-slate-800">${ex.name}</div>
+              <div class="text-slate-500 font-medium">${setsSummary}</div>
             </div>
           `;
         }).join('');
 
         item.innerHTML = `
-          <div class="flex justify-between items-center border-b border-slate-700 pb-2">
-            <div>
-              <span class="font-bold text-sm text-brand-500">${session.date}</span>
-              <span class="text-xs text-slate-400 ml-2">${session.label || ''}</span>
-            </div>
-            <button onclick="deleteHistorySession('${session.date}')" class="text-slate-500 hover:text-rose-400">
-              <i data-lucide="trash" class="w-4 h-4"></i>
+          <div class="flex justify-between items-center border-b border-slate-100 pb-1.5">
+            <span class="font-extrabold text-xs text-brand-600">${session.date}</span>
+            <button onclick="deleteHistorySession('${session.date}')" class="text-slate-400 hover:text-rose-500">
+              <i data-lucide="trash" class="w-3.5 h-3.5"></i>
             </button>
           </div>
-          <div class="space-y-2 pt-1">
+          <div class="space-y-1.5 pt-0.5">
             ${exListHtml}
           </div>
         `;
@@ -814,23 +868,19 @@
       }
     }
 
-    // RENDER ANALYTICS TAB & CHART
+    // ANALYTICS & CHART
     function renderAnalyticsTab() {
       const select = document.getElementById('analyticsExerciseSelect');
-      
-      // Extract all unique exercise names
-      const exerciseNames = new Set();
-      workoutHistory.forEach(s => {
-        s.exercises.forEach(e => exerciseNames.add(e.name));
-      });
+      const names = new Set();
+      workoutHistory.forEach(s => s.exercises.forEach(e => names.add(e.name)));
 
       select.innerHTML = '';
-      if (exerciseNames.size === 0) {
-        select.innerHTML = `<option>Нет сохраненных упражнений</option>`;
+      if (names.size === 0) {
+        select.innerHTML = `<option>Нет данных</option>`;
         return;
       }
 
-      Array.from(exerciseNames).forEach(name => {
+      Array.from(names).forEach(name => {
         const opt = document.createElement('option');
         opt.value = name;
         opt.innerText = name;
@@ -844,7 +894,6 @@
       const selectedEx = document.getElementById('analyticsExerciseSelect').value;
       if (!selectedEx) return;
 
-      // Filter and sort chronologically
       const historyData = [];
       const sortedHistory = [...workoutHistory].sort((a,b) => new Date(a.date) - new Date(b.date));
 
@@ -853,25 +902,21 @@
 
       sortedHistory.forEach(session => {
         const ex = session.exercises.find(e => e.name === selectedEx);
-        if (ex && ex.sets && ex.sets.length > 0) {
-          let maxWeight = 0;
-          let totalVolume = 0;
-
+        if (ex && ex.sets) {
+          let maxW = 0;
+          let vol = 0;
           ex.sets.forEach(s => {
             const w = Number(s.weight) || 0;
             const r = Number(s.reps) || 0;
-            if (w > maxWeight) maxWeight = w;
-            totalVolume += (w * r);
+            if (w > maxW) maxW = w;
+            vol += (w * r);
           });
+          if (maxW > globalMaxWeight) globalMaxWeight = maxW;
+          if (vol > globalMaxVolume) globalMaxVolume = vol;
 
-          if (maxWeight > globalMaxWeight) globalMaxWeight = maxWeight;
-          if (totalVolume > globalMaxVolume) globalMaxVolume = totalVolume;
-
-          historyData.push({
-            date: session.date,
-            maxWeight: maxWeight,
-            totalVolume: totalVolume
-          });
+          if (maxW > 0) {
+            historyData.push({ date: session.date, maxWeight: maxW, totalVolume: vol });
+          }
         }
       });
 
@@ -897,12 +942,12 @@
               yAxisID: 'y'
             },
             {
-              label: 'Общий Объём (кг)',
+              label: 'Объем (кг)',
               data: historyData.map(d => d.totalVolume),
-              borderColor: '#3b82f6',
+              borderColor: '#2563eb',
               backgroundColor: 'transparent',
               borderWidth: 2,
-              borderDash: [5, 5],
+              borderDash: [4, 4],
               tension: 0.3,
               yAxisID: 'y1'
             }
@@ -912,28 +957,11 @@
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            x: {
-              ticks: { color: '#94a3b8', font: { size: 10 } },
-              grid: { color: '#334155' }
-            },
-            y: {
-              type: 'linear',
-              display: true,
-              position: 'left',
-              ticks: { color: '#f97316', font: { size: 10 } },
-              grid: { color: '#334155' }
-            },
-            y1: {
-              type: 'linear',
-              display: true,
-              position: 'right',
-              ticks: { color: '#3b82f6', font: { size: 10 } },
-              grid: { drawOnChartArea: false }
-            }
+            x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: '#e2e8f0' } },
+            y: { type: 'linear', position: 'left', ticks: { color: '#f97316', font: { size: 10 } } },
+            y1: { type: 'linear', position: 'right', ticks: { color: '#2563eb', font: { size: 10 } }, grid: { drawOnChartArea: false } }
           },
-          plugins: {
-            legend: { labels: { color: '#f8fafc', font: { size: 11 } } }
-          }
+          plugins: { legend: { labels: { color: '#1e293b', font: { size: 11 } } } }
         }
       });
     }
@@ -947,17 +975,16 @@
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(workoutHistory, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `iron_progress_backup_${new Date().toISOString().split('T')[0]}.json`);
+      downloadAnchor.setAttribute("download", `iron_progress_${new Date().toISOString().split('T')[0]}.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
-      showToast("Бэкап сохранен!");
+      showToast("Файл экспортирован");
     }
 
     function importData(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
@@ -965,38 +992,31 @@
           if (Array.isArray(imported)) {
             workoutHistory = imported;
             saveHistoryToStorage();
-            renderCurrentWorkout();
-            showToast("Данные успешно импортированы!");
+            renderCarousel();
+            showToast("Импорт завершен");
             toggleSettingsModal();
-          } else {
-            alert("Неверный формат JSON-файла");
           }
-        } catch (err) {
-          alert("Ошибка при чтении файла");
-        }
+        } catch (err) { alert("Ошибка файла"); }
       };
       reader.readAsText(file);
     }
 
     function clearAllData() {
-      if (confirm("Вы уверены, что хотите удалить ВСЮ историю тренировок? Это действие необратимо!")) {
+      if (confirm("Удалить всю историю тренировок?")) {
         workoutHistory = [];
-        localStorage.removeItem('iron_progress_history');
+        localStorage.removeItem('iron_progress_light_history');
         currentWorkout.exercises = [];
-        renderCurrentWorkout();
+        renderCarousel();
         toggleSettingsModal();
-        showToast("Все данные удалены");
+        showToast("Данные удалены");
       }
     }
 
-    // TOAST SYSTEM
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toastMessage').innerText = msg;
       toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3000);
+      setTimeout(() => toast.classList.add('hidden'), 2500);
     }
   </script>
 </body>
